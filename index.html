@@ -10,36 +10,41 @@
 /* ===================== RESET & BASE ===================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --gold:       #C9A84C;
-  --gold-light: #E8C97A;
-  --gold-deep:  #A07830;
-  --ivory:      #F5F0E8;
-  --cream:      #EDE8DC;
-  --white:      #FDFAF4;
-  --silver:     #B8B4AC;
-  --silver-dark:#8A8680;
-  --copper:     #9C6B35;
-  --copper-warm:#C48848;
-  --sand:       #D4C4A0;
-  --sand-pale:  #EAE0CC;
-  --dark:       #1A1714;
-  --dark-mid:   #2C2820;
-  --dark-soft:  #3D3830;
-  --text-main:  #2C2820;
-  --text-muted: #7A7268;
-  --text-light: #A09880;
-  --income-clr: #8B9E58;
-  --expense-clr:#B85C3C;
-  --bill-clr:   #7A6E9E;
-  --saving-clr: #4A8E8B;
-  --shadow-sm:  0 2px 8px rgba(26,23,20,0.08);
-  --shadow-md:  0 4px 20px rgba(26,23,20,0.12);
-  --shadow-lg:  0 8px 40px rgba(26,23,20,0.18);
-  --shadow-gold:0 4px 20px rgba(201,168,76,0.25);
-  --radius-sm:  8px;
-  --radius-md:  14px;
-  --radius-lg:  20px;
-  --radius-xl:  28px;
+  /* ══ STRICT PALETTE: #FFFFFF · #FFD700 · #B8860B · #E5B85C · #E5E5E5 · #E5B85C ══ */
+  --gold:        #FFD700;   /* primary gold accent */
+  --gold-light:  #FFD700;   /* same bright gold */
+  --gold-deep:   #B8860B;   /* dark gold / hover */
+  --ivory:       #E5E5E5;   /* light grey background */
+  --cream:       #E5E5E5;   /* light grey surfaces */
+  --white:       #FFFFFF;   /* pure white cards */
+  --silver:      #E5B85C;   /* warm gold-silver mid tone */
+  --silver-dark: #B8860B;   /* dark gold as muted silver */
+  --copper:      #B8860B;
+  --copper-warm: #E5B85C;
+  --sand:        #E5B85C;
+  --sand-pale:   #E5E5E5;
+  /* ── Dark ── */
+  --dark:        #2A2A2A;
+  --dark-mid:    #2A2A2A;
+  --dark-soft:   #2A2A2A;
+  /* ── Text ── */
+  --text-main:   #2A2A2A;
+  --text-muted:  #B8860B;
+  --text-light:  #E5B85C;
+  /* ── Semantic (mapped to palette) ── */
+  --income-clr:  #B8860B;
+  --expense-clr: #2A2A2A;
+  --bill-clr:    #E5B85C;
+  --saving-clr:  #FFD700;
+  /* ── Shadows ── */
+  --shadow-sm:   0 2px 8px rgba(42,42,42,0.08);
+  --shadow-md:   0 4px 20px rgba(42,42,42,0.12);
+  --shadow-lg:   0 8px 40px rgba(42,42,42,0.18);
+  --shadow-gold: 0 4px 20px rgba(255,215,0,0.28);
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
 }
 
 html { font-size: 15px; scroll-behavior: smooth; }
@@ -72,7 +77,7 @@ body {
   display: flex; align-items: center;
   padding: 0 24px;
   gap: 16px;
-  border-bottom: 1px solid rgba(201,168,76,0.2);
+  border-bottom: 1px solid rgba(255,215,0,0.2);
   position: sticky; top: 0; z-index: 100;
 }
 .topbar-logo {
@@ -90,9 +95,9 @@ body {
 .topbar-spacer { flex: 1; }
 .topbar-sync {
   display: flex; align-items: center; gap: 8px;
-  font-size: 0.75rem; color: var(--silver);
+  font-size: 0.75rem; color: var(--sand);
   background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(201,168,76,0.15);
+  border: 1px solid rgba(255,215,0,0.15);
   padding: 6px 14px; border-radius: 20px; cursor: pointer;
   transition: all 0.2s;
 }
@@ -114,42 +119,42 @@ body {
 
 /* ===================== SIDEBAR ===================== */
 .sidebar {
-  background: var(--dark);
-  border-right: 1px solid rgba(201,168,76,0.15);
+  background: var(--gold-deep);
+  border-right: 1px solid rgba(255,215,0,0.15);
   padding: 20px 0;
   overflow-y: auto;
   position: sticky; top: 60px; height: calc(100vh - 60px);
 }
 .sidebar-section { padding: 0 12px; margin-bottom: 8px; }
 .sidebar-label {
-  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
-  color: var(--silver-dark); text-transform: uppercase;
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--ivory); text-transform: uppercase;
   padding: 10px 10px 6px;
 }
 .nav-item {
   display: flex; align-items: center; gap: 11px;
   padding: 10px 12px; border-radius: var(--radius-sm);
   cursor: pointer; transition: all 0.18s;
-  font-size: 0.88rem; font-weight: 400; color: var(--silver);
+  font-size: 0.88rem; font-weight: 400; color: var(--expense-clr);
   border: 1px solid transparent; margin: 2px 0;
 }
 .nav-item .nav-icon { font-size: 1.05rem; width: 22px; text-align: center; }
-.nav-item:hover { background: rgba(201,168,76,0.08); color: var(--sand); }
+.nav-item:hover { background: rgba(255,215,0,0.08); color: var(--sand); }
 .nav-item.active {
-  background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(156,107,53,0.12));
-  color: var(--gold-light);
-  border-color: rgba(201,168,76,0.25);
+  background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(184,134,11,0.12));
+  color: var(--cream);
+  border-color: rgba(255, 255, 255, 0.904);
   font-weight: 500;
 }
 .sidebar-divider {
-  height: 1px; background: rgba(201,168,76,0.12);
+  height: 1px; background: rgba(255, 255, 250, 0.849);
   margin: 12px 16px;
 }
 
 /* Bank balances in sidebar */
 .bank-card-mini {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(201,168,76,0.15);
+  background: #464646;
+  border: 1px solid rgba(255,215,0,0.15);
   border-radius: var(--radius-sm); padding: 12px 14px; margin: 4px 12px;
 }
 .bank-card-mini .bank-name {
@@ -157,7 +162,7 @@ body {
   letter-spacing: 0.05em; margin-bottom: 4px;
 }
 .bank-card-mini .bank-amount {
-  font-size: 1rem; font-weight: 700; color: var(--gold-light);
+  font-size: 1rem; font-weight: 700; color: var(--cream);
   letter-spacing: -0.02em;
 }
 .bank-card-mini .bank-logo { font-size: 0.65rem; color: var(--silver-dark); }
@@ -186,10 +191,10 @@ body {
   background: linear-gradient(135deg, var(--gold), var(--copper));
   color: var(--dark); box-shadow: var(--shadow-gold);
 }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.35); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,215,0,0.35); }
 .btn-secondary {
   background: var(--dark); color: var(--gold-light);
-  border: 1px solid rgba(201,168,76,0.3);
+  border: 1px solid rgba(255,215,0,0.3);
 }
 .btn-secondary:hover { border-color: var(--gold); }
 .btn-ghost {
@@ -197,8 +202,8 @@ body {
   border: 1px solid var(--sand-pale);
 }
 .btn-ghost:hover { background: var(--cream); color: var(--text-main); }
-.btn-danger { background: rgba(184,92,60,0.12); color: var(--expense-clr); border: 1px solid rgba(184,92,60,0.2); }
-.btn-danger:hover { background: rgba(184,92,60,0.2); }
+.btn-danger { background: rgba(42,42,42,0.12); color: var(--expense-clr); border: 1px solid rgba(42,42,42,0.2); }
+.btn-danger:hover { background: rgba(42,42,42,0.2); }
 
 /* ===================== STAT CARDS ===================== */
 .stats-grid {
@@ -214,10 +219,10 @@ body {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
   background: linear-gradient(90deg, var(--gold), var(--copper-warm));
 }
-.stat-card.income::before { background: linear-gradient(90deg, #8B9E58, #B5CC78); }
-.stat-card.expense::before { background: linear-gradient(90deg, #B85C3C, #D4816A); }
-.stat-card.bill::before { background: linear-gradient(90deg, #7A6E9E, #A096C8); }
-.stat-card.saving::before { background: linear-gradient(90deg, #4A8E8B, #72B4B0); }
+.stat-card.income::before { background: linear-gradient(90deg, #B8860B, #B5CC78); }
+.stat-card.expense::before { background: linear-gradient(90deg, #2A2A2A, #D4816A); }
+.stat-card.bill::before { background: linear-gradient(90deg, #E5B85C, #A096C8); }
+.stat-card.saving::before { background: linear-gradient(90deg, #FFD700, #72B4B0); }
 .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .stat-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; }
 .stat-value { font-size: 1.45rem; font-weight: 800; color: var(--dark); letter-spacing: -0.03em; }
@@ -267,25 +272,25 @@ body {
 table { width: 100%; border-collapse: collapse; }
 thead tr { background: var(--ivory); }
 th { padding: 11px 16px; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; text-align: left; border-bottom: 1px solid var(--sand-pale); white-space: nowrap; }
-td { padding: 12px 16px; font-size: 0.82rem; border-bottom: 1px solid rgba(212,196,160,0.2); vertical-align: middle; }
-tbody tr:hover { background: rgba(201,168,76,0.04); }
+td { padding: 12px 16px; font-size: 0.82rem; border-bottom: 1px solid rgba(229,229,229,0.2); vertical-align: middle; }
+tbody tr:hover { background: rgba(255,215,0,0.04); }
 tbody tr:last-child td { border-bottom: none; }
 
 .type-badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 10px; border-radius: 20px; font-size: 0.68rem; font-weight: 600;
 }
-.type-badge.income { background: rgba(139,158,88,0.15); color: #6B8840; }
-.type-badge.expense { background: rgba(184,92,60,0.12); color: #A04832; }
-.type-badge.bill { background: rgba(122,110,158,0.12); color: #6A5E8A; }
-.type-badge.saving { background: rgba(74,142,139,0.12); color: #3A7A78; }
+.type-badge.income { background: rgba(184,134,11,0.15); color: #B8860B; }
+.type-badge.expense { background: rgba(42,42,42,0.12); color: #2A2A2A; }
+.type-badge.bill { background: rgba(229,184,92,0.12); color: #E5B85C; }
+.type-badge.saving { background: rgba(255,215,0,0.12); color: #FFD700; }
 
 .bank-badge {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 3px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600;
 }
-.bank-badge.tcb { background: rgba(201,168,76,0.12); color: var(--gold-deep); }
-.bank-badge.mb { background: rgba(74,110,180,0.1); color: #4A6EB4; }
+.bank-badge.tcb { background: rgba(255,215,0,0.12); color: var(--gold-deep); }
+.bank-badge.mb { background: rgba(184,134,11,0.1); color: #B8860B; }
 
 .amount-text { font-weight: 700; font-size: 0.88rem; letter-spacing: -0.01em; }
 .amount-text.income { color: var(--income-clr); }
@@ -297,13 +302,13 @@ tbody tr:last-child td { border-bottom: none; }
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   font-size: 0.8rem; transition: all 0.15s;
 }
-.action-btn.delete { background: rgba(184,92,60,0.1); color: var(--expense-clr); }
-.action-btn.delete:hover { background: rgba(184,92,60,0.22); transform: scale(1.05); }
+.action-btn.delete { background: rgba(42,42,42,0.1); color: var(--expense-clr); }
+.action-btn.delete:hover { background: rgba(42,42,42,0.22); transform: scale(1.05); }
 
 /* ===================== MODAL ===================== */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 500;
-  background: rgba(26,23,20,0.65); backdrop-filter: blur(4px);
+  background: rgba(42,42,42,0.65); backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center;
   opacity: 0; pointer-events: none; transition: opacity 0.2s;
 }
@@ -335,7 +340,7 @@ tbody tr:last-child td { border-bottom: none; }
   border-radius: var(--radius-sm); font-family: 'Lexend', sans-serif;
   font-size: 0.85rem; color: var(--text-main); outline: none; transition: border-color 0.2s;
 }
-.form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+.form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,215,0,0.1); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .modal-actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
 
@@ -347,10 +352,10 @@ tbody tr:last-child td { border-bottom: none; }
   cursor: pointer; font-family: 'Lexend', sans-serif; font-size: 0.75rem;
   font-weight: 600; color: var(--text-muted); transition: all 0.15s; text-align: center;
 }
-.type-btn.active.income { background: rgba(139,158,88,0.12); border-color: #8B9E58; color: #5A7830; }
-.type-btn.active.expense { background: rgba(184,92,60,0.12); border-color: #B85C3C; color: #8A3820; }
-.type-btn.active.bill { background: rgba(122,110,158,0.12); border-color: #7A6E9E; color: #5A4E7E; }
-.type-btn.active.saving { background: rgba(74,142,139,0.12); border-color: #4A8E8B; color: #2A6E6B; }
+.type-btn.active.income { background: rgba(184,134,11,0.12); border-color: #B8860B; color: #B8860B; }
+.type-btn.active.expense { background: rgba(42,42,42,0.12); border-color: #2A2A2A; color: #2A2A2A; }
+.type-btn.active.bill { background: rgba(229,184,92,0.12); border-color: #E5B85C; color: #E5B85C; }
+.type-btn.active.saving { background: rgba(255,215,0,0.12); border-color: #FFD700; color: #FFD700; }
 
 /* ===================== CATEGORIES PAGE ===================== */
 .category-tree { padding: 16px 20px; }
@@ -371,7 +376,7 @@ tbody tr:last-child td { border-bottom: none; }
 .cat-child {
   display: flex; align-items: center; gap: 10px;
   padding: 9px 12px; border-radius: var(--radius-sm);
-  border: 1px solid rgba(212,196,160,0.3);
+  border: 1px solid rgb(202, 202, 202);
   margin-bottom: 6px; background: var(--white);
   transition: all 0.15s;
 }
@@ -419,7 +424,7 @@ tbody tr:last-child td { border-bottom: none; }
 .setup-card {
   background: var(--dark-mid); border-radius: var(--radius-xl);
   padding: 40px; width: 90%; max-width: 500px;
-  border: 1px solid rgba(201,168,76,0.2); box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255,215,0,0.2); box-shadow: var(--shadow-lg);
 }
 .setup-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
 .setup-logo-icon {
@@ -433,7 +438,7 @@ tbody tr:last-child td { border-bottom: none; }
 .setup-steps { margin-bottom: 24px; }
 .setup-step { display: flex; gap: 12px; margin-bottom: 16px; }
 .step-num {
-  width: 26px; height: 26px; border-radius: 50%; background: rgba(201,168,76,0.2);
+  width: 26px; height: 26px; border-radius: 50%; background: rgba(255,215,0,0.2);
   border: 1px solid var(--gold); color: var(--gold-light); font-size: 0.7rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
 }
@@ -444,7 +449,7 @@ tbody tr:last-child td { border-bottom: none; }
 .setup-label { font-size: 0.72rem; font-weight: 600; color: var(--silver); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; display: block; }
 .setup-input {
   width: 100%; padding: 11px 14px;
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2);
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,215,0,0.2);
   border-radius: var(--radius-sm); font-family: 'Lexend', sans-serif;
   font-size: 0.85rem; color: var(--ivory); outline: none; transition: border-color 0.2s;
 }
@@ -657,14 +662,14 @@ tbody tr:last-child td { border-bottom: none; }
         <div style="background:var(--white);border-radius:var(--radius-lg);padding:18px 22px;border:1px solid var(--sand-pale);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--copper-warm),var(--gold))"></div>
           <div style="display:flex;align-items:center;gap:14px;">
-            <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(156,107,53,0.1));display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🏦</div>
+            <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(184,134,11,0.1));display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🏦</div>
             <div style="flex:1;">
               <div style="font-size:0.7rem;color:var(--text-muted);font-weight:600;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">Số Dư Đầu Kỳ</div>
               <div style="font-size:1.35rem;font-weight:800;color:var(--dark);letter-spacing:-0.02em;" id="stat-opening">0 ₫</div>
               <div style="font-size:0.72rem;color:var(--text-muted);margin-top:3px;" id="stat-opening-label">Đầu tháng này</div>
             </div>
             <div>
-              <button onclick="openEditOpeningBalance()" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:5px 10px;font-family:'Lexend',sans-serif;font-size:0.7rem;color:var(--gold-deep);cursor:pointer;font-weight:600;" title="Chỉnh số dư đầu kỳ sớm nhất">✏️ Sửa</button>
+              <button onclick="openEditOpeningBalance()" style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);border-radius:8px;padding:5px 10px;font-family:'Lexend',sans-serif;font-size:0.7rem;color:var(--gold-deep);cursor:pointer;font-weight:600;" title="Chỉnh số dư đầu kỳ sớm nhất">✏️ Sửa</button>
             </div>
           </div>
         </div>
@@ -672,7 +677,7 @@ tbody tr:last-child td { border-bottom: none; }
         <div style="background:var(--white);border-radius:var(--radius-lg);padding:18px 22px;border:1px solid var(--sand-pale);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--income-clr),#B5CC78);" id="closing-bar"></div>
           <div style="display:flex;align-items:center;gap:14px;">
-            <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(139,158,88,0.15),rgba(139,158,88,0.05));display:flex;align-items:center;justify-content:center;font-size:1.3rem;">💎</div>
+            <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(184,134,11,0.15),rgba(184,134,11,0.05));display:flex;align-items:center;justify-content:center;font-size:1.3rem;">💎</div>
             <div style="flex:1;">
               <div style="font-size:0.7rem;color:var(--text-muted);font-weight:600;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:4px;">Số Dư Cuối Kỳ</div>
               <div style="font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;" id="stat-closing">0 ₫</div>
@@ -800,21 +805,21 @@ tbody tr:last-child td { border-bottom: none; }
       <div class="charts-grid" style="grid-template-columns:1fr 1fr;">
         <div class="chart-card">
           <div class="chart-header"><div><div class="chart-title">Thu Chi Theo Tháng</div><div class="chart-subtitle">12 tháng gần nhất</div></div></div>
-          <canvas id="monthlyChart" height="220"></canvas>
+          <div class="chart-container"><canvas id="monthlyChart"></canvas></div>
         </div>
         <div class="chart-card">
           <div class="chart-header"><div><div class="chart-title">Chi Tiêu Theo Danh Mục</div><div class="chart-subtitle">Toàn thời gian</div></div></div>
-          <canvas id="catBarChart" height="220"></canvas>
+          <div class="chart-container"><canvas id="catBarChart"></canvas></div>
         </div>
       </div>
       <div class="charts-row">
         <div class="chart-card">
           <div class="chart-header"><div><div class="chart-title">Tỉ Lệ Loại Giao Dịch</div></div></div>
-          <canvas id="typePieChart" height="220"></canvas>
+          <div class="chart-container" style="max-height:180px;display:flex;justify-content:center;"><canvas id="typePieChart"></canvas></div>
         </div>
         <div class="chart-card">
           <div class="chart-header"><div><div class="chart-title">Dòng Tiền Tích Lũy</div></div></div>
-          <canvas id="cumulativeChart" height="220"></canvas>
+          <div class="chart-container"><canvas id="cumulativeChart"></canvas></div>
         </div>
       </div>
     </div>
@@ -857,14 +862,14 @@ tbody tr:last-child td { border-bottom: none; }
         <!-- TCB Card -->
         <div class="section-card" style="padding:28px;margin:0;">
           <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
-            <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#C9A84C,#9C6B35);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🟢</div>
+            <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#FFD700,#9C6B35);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🟢</div>
             <div>
               <div style="font-weight:800;font-size:1.05rem;color:var(--dark);">Techcombank</div>
               <div style="font-size:0.75rem;color:var(--text-muted);">Ngân hàng chính</div>
             </div>
           </div>
           <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Số dư hiện tại</div>
-          <div style="font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:-0.04em;" id="bank-tcb-amount">—</div>
+          <div style="font-size:2rem;font-weight:900;color:var(--copper-warm);letter-spacing:-0.04em;" id="bank-tcb-amount">—</div>
           <div style="margin-top:18px;">
             <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;">Cập nhật số dư</label>
             <div style="display:flex;gap:8px;">
@@ -876,14 +881,14 @@ tbody tr:last-child td { border-bottom: none; }
         <!-- MB Card -->
         <div class="section-card" style="padding:28px;margin:0;">
           <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
-            <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#4A6EB4,#2A4E94);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🔵</div>
+            <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#B8860B,#2A2A2A);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🔵</div>
             <div>
               <div style="font-weight:800;font-size:1.05rem;color:var(--dark);">MBbank</div>
               <div style="font-size:0.75rem;color:var(--text-muted);">Ngân hàng phụ</div>
             </div>
           </div>
           <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Số dư hiện tại</div>
-          <div style="font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:-0.04em;" id="bank-mb-amount">—</div>
+          <div style="font-size:2rem;font-weight:900;color:var(--gold-deep);letter-spacing:-0.04em;" id="bank-mb-amount">—</div>
           <div style="margin-top:18px;">
             <label style="font-size:0.75rem;color:var(--text-muted);display:block;margin-bottom:6px;">Cập nhật số dư</label>
             <div style="display:flex;gap:8px;">
@@ -896,7 +901,7 @@ tbody tr:last-child td { border-bottom: none; }
       <!-- Bank chart -->
       <div class="chart-card">
         <div class="chart-header"><div><div class="chart-title">Phân Bổ Chi Tiêu Theo Ngân Hàng</div></div></div>
-        <canvas id="bankDetailChart" height="160"></canvas>
+        <div class="chart-container" style="max-height:160px;"><canvas id="bankDetailChart"></canvas></div>
       </div>
     </div>
   </main>
@@ -1046,10 +1051,10 @@ let state = {
 };
 
 const COLORS = {
-  gold: '#C9A84C', goldLight: '#E8C97A', copper: '#9C6B35',
-  copperWarm: '#C48848', silver: '#B8B4AC', sand: '#D4C4A0',
-  income: '#8B9E58', expense: '#B85C3C', bill: '#7A6E9E', saving: '#4A8E8B',
-  ivory: '#F5F0E8', cream: '#EDE8DC'
+  gold: '#FFD700', goldLight: '#FFD700', copper: '#B8860B',
+  copperWarm: '#E5B85C', silver: '#E5B85C', sand: '#E5B85C',
+  income: '#B8860B', expense: '#2A2A2A', bill: '#E5B85C', saving: '#FFD700',
+  ivory: '#E5E5E5', cream: '#E5E5E5'
 };
 
 // =====================================================================
@@ -1321,7 +1326,7 @@ function txRowHTML(t, showActions = true) {
     <td><span class="bank-badge ${bankClass}">${bankIcon} ${t.NganHang || '—'}</span></td>
     <td><span class="amount-text ${t.Loai}">${sign}${fmtMoney(amount)}</span></td>
     ${showActions ? `<td style="color:var(--text-muted);font-size:0.75rem;max-width:120px;">${t.GhiChu || ''}</td>
-    <td><button class="action-btn delete" onclick="deleteTransaction('${t.MaGD}')">🗑</button></td>` : ''}
+    <td><button class="action-btn delete" onclick="deleteTransaction('${t.MaGD}')">❌​</button></td>` : ''}
   </tr>`;
 }
 
@@ -1373,17 +1378,17 @@ function renderFlowChart() {
     data: {
       labels: data.map(d => d.label),
       datasets: [
-        { label: 'Thu Nhập', data: data.map(d => d.income), backgroundColor: 'rgba(139,158,88,0.8)', borderRadius: 6, borderSkipped: false },
-        { label: 'Chi Tiêu', data: data.map(d => d.expense), backgroundColor: 'rgba(184,92,60,0.8)', borderRadius: 6, borderSkipped: false },
-        { label: 'Hoá Đơn', data: data.map(d => d.bill), backgroundColor: 'rgba(122,110,158,0.75)', borderRadius: 6, borderSkipped: false },
+        { label: 'Thu Nhập', data: data.map(d => d.income), backgroundColor: 'rgba(184,134,11,0.8)', borderRadius: 6, borderSkipped: false },
+        { label: 'Chi Tiêu', data: data.map(d => d.expense), backgroundColor: 'rgba(42,42,42,0.8)', borderRadius: 6, borderSkipped: false },
+        { label: 'Hoá Đơn', data: data.map(d => d.bill), backgroundColor: 'rgba(229,184,92,0.75)', borderRadius: 6, borderSkipped: false },
       ]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { labels: { font: { family: 'Lexend', size: 10 }, color: '#7A7268', boxWidth: 8, padding: 10 } } },
+      plugins: { legend: { labels: { font: { family: 'Lexend', size: 10 }, color: '#B8860B', boxWidth: 8, padding: 10 } } },
       scales: {
-        x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#7A7268' } },
-        y: { grid: { color: 'rgba(212,196,160,0.3)' }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#7A7268', callback: v => fmtShort(v) } }
+        x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#B8860B' } },
+        y: { grid: { color: 'rgba(229,229,229,0.3)' }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#B8860B', callback: v => fmtShort(v) } }
       }
     }
   });
@@ -1404,7 +1409,7 @@ function renderDonutChart(txs) {
     type: 'doughnut',
     data: {
       labels: entries.map(e => e[0]),
-      datasets: [{ data: entries.map(e => e[1]), backgroundColor: palette, borderWidth: 2, borderColor: '#FDFAF4', hoverOffset: 8 }]
+      datasets: [{ data: entries.map(e => e[1]), backgroundColor: palette, borderWidth: 2, borderColor: '#FFFFFF', hoverOffset: 8 }]
     },
     options: {
       responsive: true, maintainAspectRatio: false, cutout: '68%',
@@ -1428,11 +1433,11 @@ function renderBankChart(txs) {
     type: 'doughnut',
     data: {
       labels: ['Techcombank', 'MBbank'],
-      datasets: [{ data: [tcb || 0, mb || 0], backgroundColor: [COLORS.gold, '#4A6EB4'], borderWidth: 0, hoverOffset: 6 }]
+      datasets: [{ data: [tcb || 0, mb || 0], backgroundColor: [COLORS.gold, '#B8860B'], borderWidth: 0, hoverOffset: 6 }]
     },
     options: {
       responsive: true, maintainAspectRatio: false, cutout: '60%',
-      plugins: { legend: { labels: { font: { family: 'Lexend', size: 10 }, color: '#7A7268', boxWidth: 8 } } }
+      plugins: { legend: { labels: { font: { family: 'Lexend', size: 10 }, color: '#B8860B', boxWidth: 8 } } }
     }
   });
 }
@@ -1458,8 +1463,8 @@ function renderTopCatChart(txs) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { grid: { color: 'rgba(212,196,160,0.3)' }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#7A7268', callback: v => fmtShort(v) } },
-        y: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#7A7268' } }
+        x: { grid: { color: 'rgba(229,229,229,0.3)' }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#B8860B', callback: v => fmtShort(v) } },
+        y: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#B8860B' } }
       }
     }
   });
@@ -1476,16 +1481,16 @@ function renderAnalyticsCharts() {
       data: {
         labels: data.map(d => d.label),
         datasets: [
-          { label: 'Thu nhập', data: data.map(d => d.income), borderColor: COLORS.income, backgroundColor: 'rgba(139,158,88,0.1)', tension: 0.4, fill: true, pointRadius: 4 },
-          { label: 'Chi tiêu', data: data.map(d => d.expense + d.bill), borderColor: COLORS.expense, backgroundColor: 'rgba(184,92,60,0.08)', tension: 0.4, fill: true, pointRadius: 4 }
+          { label: 'Thu nhập', data: data.map(d => d.income), borderColor: COLORS.income, backgroundColor: 'rgba(184,134,11,0.1)', tension: 0.4, fill: true, pointRadius: 4 },
+          { label: 'Chi tiêu', data: data.map(d => d.expense + d.bill), borderColor: COLORS.expense, backgroundColor: 'rgba(42,42,42,0.08)', tension: 0.4, fill: true, pointRadius: 4 }
         ]
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { font: { family: 'Lexend', size: 11 }, color: '#7A7268', boxWidth: 10 } } },
+        plugins: { legend: { labels: { font: { family: 'Lexend', size: 11 }, color: '#B8860B', boxWidth: 10 } } },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#7A7268' } },
-          y: { grid: { color: 'rgba(212,196,160,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#7A7268', callback: v => fmtShort(v) } }
+          x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#B8860B' } },
+          y: { grid: { color: 'rgba(229,229,229,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#B8860B', callback: v => fmtShort(v) } }
         }
       }
     });
@@ -1511,8 +1516,8 @@ function renderAnalyticsCharts() {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#7A7268' } },
-          y: { grid: { color: 'rgba(212,196,160,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#7A7268', callback: v => fmtShort(v) } }
+          x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 9 }, color: '#B8860B' } },
+          y: { grid: { color: 'rgba(229,229,229,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#B8860B', callback: v => fmtShort(v) } }
         }
       }
     });
@@ -1534,11 +1539,11 @@ function renderAnalyticsCharts() {
       type: 'pie',
       data: {
         labels: ['Thu nhập', 'Chi tiêu', 'Hoá đơn', 'Tiết kiệm'],
-        datasets: [{ data: [inc, exp, bill, sav], backgroundColor: [COLORS.income, COLORS.expense, COLORS.bill, COLORS.saving], borderWidth: 2, borderColor: '#FDFAF4' }]
+        datasets: [{ data: [inc, exp, bill, sav], backgroundColor: [COLORS.income, COLORS.expense, COLORS.bill, COLORS.saving], borderWidth: 2, borderColor: '#FFFFFF' }]
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { font: { family: 'Lexend', size: 11 }, color: '#7A7268', boxWidth: 10 } } }
+        plugins: { legend: { labels: { font: { family: 'Lexend', size: 11 }, color: '#B8860B', boxWidth: 10 } } }
       }
     });
   }
@@ -1562,14 +1567,14 @@ function renderAnalyticsCharts() {
       type: 'line',
       data: {
         labels,
-        datasets: [{ label: 'Tích lũy', data: cums, borderColor: COLORS.gold, backgroundColor: 'rgba(201,168,76,0.1)', tension: 0.3, fill: true, pointRadius: 2 }]
+        datasets: [{ label: 'Tích lũy', data: cums, borderColor: COLORS.gold, backgroundColor: 'rgba(255,215,0,0.1)', tension: 0.3, fill: true, pointRadius: 2 }]
       },
       options: {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
           x: { display: false },
-          y: { grid: { color: 'rgba(212,196,160,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#7A7268', callback: v => fmtShort(v) } }
+          y: { grid: { color: 'rgba(229,229,229,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#B8860B', callback: v => fmtShort(v) } }
         }
       }
     });
@@ -1591,16 +1596,16 @@ function renderAnalyticsCharts() {
       data: {
         labels: data.map(d => d.label),
         datasets: [
-          { label: 'Techcombank', data: tcbData, backgroundColor: 'rgba(201,168,76,0.8)', borderRadius: 6 },
+          { label: 'Techcombank', data: tcbData, backgroundColor: 'rgba(255,215,0,0.8)', borderRadius: 6 },
           { label: 'MBbank', data: mbData, backgroundColor: 'rgba(74,110,180,0.8)', borderRadius: 6 }
         ]
       },
       options: {
         responsive: true,
-        plugins: { legend: { labels: { font: { family: 'Lexend', size: 11 }, color: '#7A7268', boxWidth: 10 } } },
+        plugins: { legend: { labels: { font: { family: 'Lexend', size: 11 }, color: '#B8860B', boxWidth: 10 } } },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#7A7268' } },
-          y: { grid: { color: 'rgba(212,196,160,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#7A7268', callback: v => fmtShort(v) } }
+          x: { grid: { display: false }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#B8860B' } },
+          y: { grid: { color: 'rgba(229,229,229,0.3)' }, ticks: { font: { family: 'Lexend', size: 10 }, color: '#B8860B', callback: v => fmtShort(v) } }
         }
       }
     });
@@ -1653,7 +1658,7 @@ function renderCategories() {
   
   if (!filtered.length) { tree.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🗂️</div><div class="empty-state-title">Không có danh mục</div></div>'; return; }
   
-  const typeColors = { income: '#8B9E58', bill: '#7A6E9E', expense: '#B85C3C', saving: '#4A8E8B' };
+  const typeColors = { income: '#B8860B', bill: '#E5B85C', expense: '#2A2A2A', saving: '#FFD700' };
   const typeLabels = { income: 'Thu nhập', bill: 'Hoá đơn', expense: 'Chi tiêu', saving: 'Tiết kiệm' };
   
   tree.innerHTML = filtered.map(p => {
@@ -1669,7 +1674,7 @@ function renderCategories() {
         ${children.map(c => `<div class="cat-child">
           <span>${c.Emoji||'📌'}</span>
           <span class="cat-child-name">${c.Ten}</span>
-          <button class="action-btn delete" onclick="deleteCategory('${c.MaDM}','${c.Ten}')">🗑</button>
+          <button class="action-btn delete" onclick="deleteCategory('${c.MaDM}','${c.Ten}')">❌</button>
         </div>`).join('')}
       </div>` : ''}
     </div>`;
